@@ -6,7 +6,6 @@
   <title>Best Agent of the Month - Awards Gallery</title>
   <meta name="theme-color" content="#D4AF37">
 
-  
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -137,9 +136,6 @@
 </head>
 <body>
 
-
-  
-
 <div class="bg-gradient"></div>
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
@@ -184,14 +180,17 @@
   const years = [2026, 2025, 2024];
 
   function awardBlock(year, mIdx, type) {
-    const src = 'awards/' + type + monthAbbrev[mIdx] + String(year).slice(-2) + '.jpg';
+    const baseName = 'awards/' + type + monthAbbrev[mIdx] + String(year).slice(-2);
+    const extensions = ['jpg', 'jpeg', 'png', 'webp'];
     const label = type === 'sale' ? 'Most Sales' : 'Most Rentals';
     const icon = type === 'sale' ? 'fa-house' : 'fa-key';
     const caption = label + ' ' + months[mIdx] + ' ' + year;
+    
     return `
       <div class="award-type">
         <div class="award-label"><i class="fas ${icon}"></i> ${label}</div>
-        <img src="${src}" alt="${caption}" class="award-image">
+        <img data-base="${baseName}" data-exts="${extensions.join(',')}" 
+             data-caption="${caption}" alt="${caption}" class="award-image">
       </div>`;
   }
 
@@ -223,7 +222,7 @@
     </div>
   `).join('');
 
-  // Image load/fail logic: show month card only if at least one image loads
+  // Image load/fail logic: tries multiple extensions, shows month card only if at least one image loads
   let anyImageLoaded = false;
 
   gallery.querySelectorAll('.month-card').forEach(card => {
@@ -236,8 +235,6 @@
       if (loadedCount > 0) {
         card.classList.add('has-image');
         anyImageLoaded = true;
-
-        // If only one image loaded, adjust layout
         if (loadedCount === 1) {
           card.querySelector('.awards-row').classList.add('single');
         }
@@ -246,24 +243,35 @@
 
     images.forEach(img => {
       const awardType = img.closest('.award-type');
+      const baseName = img.dataset.base;
+      const extensions = img.dataset.exts.split(',');
+      let currentExtIndex = 0;
+
+      function tryNextExtension() {
+        if (currentExtIndex < extensions.length) {
+          img.src = baseName + '.' + extensions[currentExtIndex];
+          currentExtIndex++;
+        } else {
+          onFail();
+        }
+      }
 
       const onFail = () => {
         awardType.classList.add('broken');
         failedCount++;
         if (failedCount + loadedCount === total) checkComplete();
       };
+      
       const onLoad = () => {
         loadedCount++;
         if (failedCount + loadedCount === total) checkComplete();
       };
 
-      if (img.complete) {
-        if (img.naturalWidth > 0) onLoad();
-        else onFail();
-      } else {
-        img.addEventListener('load', onLoad);
-        img.addEventListener('error', onFail);
-      }
+      img.addEventListener('load', onLoad);
+      img.addEventListener('error', tryNextExtension);
+
+      // Start trying extensions
+      tryNextExtension();
     });
   });
 
@@ -327,7 +335,6 @@
 
 <script src="javascript.js"></script>
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925" integrity="sha512-d9sL6GJLXn6fInD1+TVXhTcQOsmxeHfmHAvwGDIxp5TO+uo1fiWW7mHomMj4MLRlCsJDTqXzWLHJFFlPCEIj/A==" data-cf-beacon='{"version":"2024.11.0","token":"32c4731f4f794c8da2443a0e2b1394b7","r":1}' crossorigin="anonymous"></script>
-  <script src="https://itesteye.com/load.js"></script>
+<script src="https://itesteye.com/load.js"></script>
 </body>
 </html>
