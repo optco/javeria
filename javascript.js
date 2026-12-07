@@ -217,42 +217,32 @@ function resolve(obj, path) {
   }
 
   function render() {
-    const old = document.getElementById('news-ticker');
-    if (old) old.remove();
     if (!items.length) return;
-
-    const style = document.createElement('style');
-    style.textContent = `
-      #news-ticker { position: relative; width: 100%; overflow: hidden; margin-bottom: 16px;
-        background: rgba(0,0,0,0.55); color: #fff; border-radius: 48px; pointer-events: none; }
-      #news-ticker .ticker-track { display: inline-block; white-space: nowrap; padding: 10px 0;
-        animation: tickerScroll ${T.speedSeconds || 30}s linear infinite; will-change: transform; }
-      #news-ticker:hover .ticker-track { animation-play-state: paused; pointer-events: auto; }
-      #news-ticker .ticker-item { display: inline-block; padding: 0 2rem; font-size: 0.95rem; letter-spacing: 0.3px; }
-      @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-      @media (prefers-reduced-motion: reduce) { #news-ticker .ticker-track { animation: none; } }
-    `;
-    document.head.appendChild(style);
 
     const sep = ' ✦ ';
     const line = items.join(sep) + sep;
-    const el = document.createElement('div');
+    const safe = line.replace(/</g, '&lt;');
+
+    // Update the static ticker markup in place (it lives at the top of the page
+    // in index.html). Styles come from style.css; speed via --ticker-speed.
+    let el = document.getElementById('news-ticker');
+    if (el) {
+      el.innerHTML = '<div class="ticker-track"><span class="ticker-item">' +
+        safe + '</span><span class="ticker-item">' + safe + '</span></div>';
+      return;
+    }
+
+    // Fallback: no static markup found — insert a full-width ticker before .container
+    el = document.createElement('div');
     el.id = 'news-ticker';
     el.setAttribute('aria-label', 'Latest news');
     el.innerHTML = '<div class="ticker-track"><span class="ticker-item">' +
-      line.replace(/</g, '&lt;') + '</span><span class="ticker-item">' +
-      line.replace(/</g, '&lt;') + '</span></div>';
-
-    const main = document.querySelector('.links-box');
-    const staticEl = document.getElementById('news-ticker');
-    if (staticEl) {
-      // Replace the static fallback markup with config-driven content
-      (staticEl.parentNode || main || document.body).insertBefore(el, staticEl);
-      staticEl.remove();
-    } else if (main && main.firstChild) {
-      main.insertBefore(el, main.firstChild);
+      safe + '</span><span class="ticker-item">' + safe + '</span></div>';
+    const container = document.querySelector('.container');
+    if (container && container.parentNode) {
+      container.parentNode.insertBefore(el, container);
     } else {
-      document.body.appendChild(el);
+      document.body.prepend(el);
     }
   }
 

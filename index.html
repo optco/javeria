@@ -46,6 +46,15 @@
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
 
+<!-- News Ticker: sits on top of the page, full width.
+     Content is driven by config.js -> ticker.items (javascript.js refreshes it at runtime).
+     The markup below is a static fallback so the ticker shows even if JS fails. -->
+<div id="news-ticker" aria-label="Latest news">
+  <div class="ticker-track">
+    <span class="ticker-item">🏠 Just Listed: Modern 3-Bed Family Home in Centurion ✦ 🔑 New Rental Available: Luxury Apartment in Sandton ✦ ⭐ 5-Star Service — Multiple Award-Winning Agent ✦ 📞 Call or WhatsApp for a Free Market Valuation ✦ 🌐 Browse all listings on Property24 &amp; Evolate.co.za ✦ </span><span class="ticker-item">🏠 Just Listed: Modern 3-Bed Family Home in Centurion ✦ 🔑 New Rental Available: Luxury Apartment in Sandton ✦ ⭐ 5-Star Service — Multiple Award-Winning Agent ✦ 📞 Call or WhatsApp for a Free Market Valuation ✦ 🌐 Browse all listings on Property24 &amp; Evolate.co.za ✦ </span>
+  </div>
+</div>
+
 <div class="container">
 
   <aside class="profile-section">
@@ -71,14 +80,6 @@
   </aside>
 
   <main class="links-box">
-    <!-- News Ticker: content is driven by config.js -> ticker.items.
-         This markup is a static fallback so the ticker shows even if JS fails;
-         javascript.js replaces/updates it at runtime. -->
-    <div id="news-ticker" aria-label="Latest news">
-      <div class="ticker-track">
-        <span class="ticker-item">🏠 Just Listed: Modern 3-Bed Family Home in Centurion ✦ 🔑 New Rental Available: Luxury Apartment in Sandton ✦ ⭐ 5-Star Service — Multiple Award-Winning Agent ✦ 📞 Call or WhatsApp for a Free Market Valuation ✦ 🌐 Browse all listings on Property24 &amp; Evolate.co.za ✦ </span><span class="ticker-item">🏠 Just Listed: Modern 3-Bed Family Home in Centurion ✦ 🔑 New Rental Available: Luxury Apartment in Sandton ✦ ⭐ 5-Star Service — Multiple Award-Winning Agent ✦ 📞 Call or WhatsApp for a Free Market Valuation ✦ 🌐 Browse all listings on Property24 &amp; Evolate.co.za ✦ </span>
-      </div>
-    </div>
 
     <!-- MOBILE LINKS -->
     <div class="mobile-links glass">
