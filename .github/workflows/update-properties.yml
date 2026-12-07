@@ -1,8 +1,8 @@
 name: Update properties ticker
 on:
   schedule:
-    - cron: "0 */6 * * *"     # every 6 hours
-  workflow_dispatch:           # manual "Run workflow" button
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install requests beautifulsoup4
+      - run: pip install playwright && playwright install --with-deps chromium
       - run: python scrape_properties.py
       - name: Commit if changed
         run: |
