@@ -199,6 +199,9 @@ function resolve(obj, path) {
   const T = C.ticker;
   let items = Array.isArray(T.items) ? T.items.filter(Boolean) : [];
 
+  // Apply configured scroll speed to the static ticker in index.html immediately
+  document.documentElement.style.setProperty('--ticker-speed', (T.speedSeconds || 30) + 's');
+
   // Optional: fetch live feed from a CORS-friendly JSON endpoint
   // (returns an array of strings). Falls back to config items on failure.
   if (T.autoFetch && T.feedUrl) {
@@ -241,8 +244,16 @@ function resolve(obj, path) {
       line.replace(/</g, '&lt;') + '</span></div>';
 
     const main = document.querySelector('.links-box');
-    if (main && main.firstChild) main.insertBefore(el, main.firstChild);
-    else document.body.appendChild(el);
+    const staticEl = document.getElementById('news-ticker');
+    if (staticEl) {
+      // Replace the static fallback markup with config-driven content
+      (staticEl.parentNode || main || document.body).insertBefore(el, staticEl);
+      staticEl.remove();
+    } else if (main && main.firstChild) {
+      main.insertBefore(el, main.firstChild);
+    } else {
+      document.body.appendChild(el);
+    }
   }
 
   if (!T.autoFetch || items.length) render();
