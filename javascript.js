@@ -191,3 +191,59 @@ function resolve(obj, path) {
     if (e.key === 'Escape' && modal.classList.contains('active')) toggleModal(false);
   });
 })();
+// ---------- News Ticker ----------
+(function() {
+  const C = (typeof AGENT_CONFIG !== 'undefined') ? AGENT_CONFIG : null;
+  if (!C || !C.ticker || C.ticker.enabled === false) return;
+
+  const T = C.ticker;
+  let items = Array.isArray(T.items) ? T.items.filter(Boolean) : [];
+
+  // Optional: fetch live feed from a CORS-friendly JSON endpoint
+  // (returns an array of strings). Falls back to config items on failure.
+  if (T.autoFetch && T.feedUrl) {
+    fetch(T.feedUrl)
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(data => {
+        if (Array.isArray(data) && data.length) {
+          items = data.map(String).filter(Boolean);
+          render();
+        }
+      })
+      .catch(err => console.warn('Ticker feed failed, using config items:', err));
+  }
+
+  function render() {
+    const old = document.getElementById('news-ticker');
+    if (old) old.remove();
+    if (!items.length) return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      #news-ticker { position: relative; width: 100%; overflow: hidden; margin-bottom: 16px;
+        background: rgba(0,0,0,0.55); color: #fff; border-radius: 48px; pointer-events: none; }
+      #news-ticker .ticker-track { display: inline-block; white-space: nowrap; padding: 10px 0;
+        animation: tickerScroll ${T.speedSeconds || 30}s linear infinite; will-change: transform; }
+      #news-ticker:hover .ticker-track { animation-play-state: paused; pointer-events: auto; }
+      #news-ticker .ticker-item { display: inline-block; padding: 0 2rem; font-size: 0.95rem; letter-spacing: 0.3px; }
+      @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) { #news-ticker .ticker-track { animation: none; } }
+    `;
+    document.head.appendChild(style);
+
+    const sep = ' ✦ ';
+    const line = items.join(sep) + sep;
+    const el = document.createElement('div');
+    el.id = 'news-ticker';
+    el.setAttribute('aria-label', 'Latest news');
+    el.innerHTML = '<div class="ticker-track"><span class="ticker-item">' +
+      line.replace(/</g, '&lt;') + '</span><span class="ticker-item">' +
+      line.replace(/</g, '&lt;') + '</span></div>';
+
+    const main = document.querySelector('.links-box');
+    if (main && main.firstChild) main.insertBefore(el, main.firstChild);
+    else document.body.appendChild(el);
+  }
+
+  if (!T.autoFetch || items.length) render();
+})();
