@@ -4,6 +4,22 @@
 
 const AGENT_CONFIG = {
 
+  // ── Listings ──
+  listings: {
+    forSale: {
+      url: "https://www.property24.com/for-sale/agency/evolate-real-estate/javeria-s-akhtar/465917",
+      count: 31
+    },
+    toRent: {
+      url: "https://www.property24.com/to-rent/agency/evolate-real-estate/javeria-s-akhtar/465917",
+      count: 11
+    },
+    evolate: {
+      url: "https://www.evolate.co.za/estate-agent/javeria-akhtar",
+      count: 155
+    }
+  },
+  
   // ── Personal Info ──
   name: {
     first: "Javeria",
@@ -12,8 +28,8 @@ const AGENT_CONFIG = {
     full: "Javeria Shamsi Akhtar"
   },
   title: "Property Broker & Lease Advisor",
-  badge: "Multiple Award-Winning Agent",
-  profileImage: "https://drive.propcon.co.za/user/20241009/acff0b0c2f84b5e7b64a227330eb53be/20241009092534.jpg",
+  badge: "Awards Gallery",
+  profileImage: "/img/javeria.png",
   profileUrl: "https://www.property24.com/estate-agents/evolate-real-estate/javeria-s-akhtar/465917",
 
   // ── Short Link ──
@@ -35,43 +51,6 @@ const AGENT_CONFIG = {
     tiktokUsername: "soldbyjaveria",
     instagram: "https://www.instagram.com/soldbyjaveria",
     instagramUsername: "soldbyjaveria"
-  },
-
-  // ── Listings ──
-  listings: {
-    forSale: {
-      url: "https://www.property24.com/for-sale/agency/evolate-real-estate/javeria-s-akhtar/465917",
-      count: 52
-    },
-    toRent: {
-      url: "https://www.property24.com/to-rent/agency/evolate-real-estate/javeria-s-akhtar/465917",
-      count: 18
-    },
-    evolate: {
-      url: "https://www.evolate.co.za/estate-agent/javeria-akhtar",
-      count: 139
-    }
-  },
-
-  // ── News Ticker ──
-  // The ticker scrolls the items below across the page.
-  //
-  // WHY MANUAL ITEMS? Property24 / Evolate block cross-origin scraping
-  // (CORS + bot protection), so the browser cannot fetch live listings.
-  // Easiest reliable option: keep "autoFetch" false and update this list
-  // yourself whenever you want (same as editing any other value here).
-  ticker: {
-    enabled: true,
-    speedSeconds: 30,   // one full loop duration — higher = slower scroll
-    autoFetch: false,   // true = try fetching feedUrl at runtime (needs a CORS-friendly JSON endpoint)
-    feedUrl: "",        // e.g. a Cloudflare Worker / JSONBin URL returning ["item1","item2",...]
-    items: [
-      "🏠 Just Listed: Modern 3-Bed Family Home in Centurion",
-      "🔑 New Rental Available: Luxury Apartment in Sandton",
-      "⭐ 5-Star Service — Multiple Award-Winning Agent",
-      "📞 Call or WhatsApp for a Free Market Valuation",
-      "🌐 Browse all listings on Property24 & Evolate.co.za"
-    ]
   },
 
   // ── Areas Serviced ──
