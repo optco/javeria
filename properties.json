@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-09T03:06:58.838572Z",
+  "updated": "2026-12-09T19:47:00.264402Z",
   "properties": [
+    {
+      "title": "Rented Out",
+      "suburb": "",
+      "price": "R 13,000",
+      "url": "https://www.evolate.co.za/listing/1645274/apartment-to-rent-in-sunninghill-sandton"
+    },
     {
       "title": "To Rent",
       "suburb": "",
@@ -54,12 +60,6 @@
       "suburb": "",
       "price": "R 29,000",
       "url": "https://www.evolate.co.za/listing/1650280/duplex-to-rent-in-lonehill-sandton"
-    },
-    {
-      "title": "For Sale",
-      "suburb": "",
-      "price": "R 1,200,000",
-      "url": "https://www.evolate.co.za/listing/1648468/apartment-for-sale-in-rivonia-sandton"
     }
   ]
 }
