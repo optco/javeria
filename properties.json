@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-18T17:11:12.981675Z",
+  "updated": "2026-12-18T21:28:10.798696Z",
   "properties": [
+    {
+      "title": "Rented Out",
+      "suburb": "",
+      "price": "R 29,000",
+      "url": "https://www.evolate.co.za/listing/1650280/duplex-to-rent-in-lonehill-sandton"
+    },
     {
       "title": "Rented Out",
       "suburb": "",
@@ -54,12 +60,6 @@
       "suburb": "",
       "price": "R 5,500,000",
       "url": "https://www.evolate.co.za/listing/1650549/house-for-sale-in-eye-of-africa-estate-eikenhof"
-    },
-    {
-      "title": "To Rent",
-      "suburb": "",
-      "price": "R 29,000",
-      "url": "https://www.evolate.co.za/listing/1650280/duplex-to-rent-in-lonehill-sandton"
     }
   ]
 }
