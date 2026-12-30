@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-30T04:19:28.767789Z",
+  "updated": "2026-12-30T13:27:23.469781Z",
   "properties": [
+    {
+      "title": "Rented Out",
+      "suburb": "",
+      "price": "R 16,000",
+      "url": "https://www.evolate.co.za/listing/1653959/apartment-to-rent-in-bryanston-sandton"
+    },
     {
       "title": "For Sale",
       "suburb": "",
@@ -54,12 +60,6 @@
       "suburb": "",
       "price": "R 7,685,000",
       "url": "https://www.evolate.co.za/listing/1528293/penthouse-for-sale-in-morningside-sandton"
-    },
-    {
-      "title": "To Rent",
-      "suburb": "",
-      "price": "R 10,500",
-      "url": "https://www.evolate.co.za/listing/1659080/apartment-to-rent-in-rivonia-sandton"
     }
   ]
 }
